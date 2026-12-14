@@ -8,6 +8,9 @@
 # the server up.
 set -eu
 
+# Upstream image sets the deprecated name; silence the warning spam.
+unset MARIMO_SKIP_UPDATE_CHECK || true
+
 PORT="${PORT:-8080}"
 mkdir -p /data
 
@@ -29,10 +32,21 @@ fi
 printf '%s' "$ADMIN_PASSWORD" > /tmp/marimo-token
 chmod 600 /tmp/marimo-token
 
+# Behind Railway's TLS-terminating proxy the server sees http:// while
+# the browser Origin is https://, and marimo's WebSocket origin check
+# rejects the kernel connection ("kernel not found"). Allow the public
+# origin explicitly, derived from the live domain on every boot.
+ALLOW_ORIGINS=""
+if [ -n "${RAILWAY_PUBLIC_DOMAIN:-}" ]; then
+  ALLOW_ORIGINS="--allow-origins https://${RAILWAY_PUBLIC_DOMAIN}"
+fi
+
 cd /data
+# shellcheck disable=SC2086
 exec marimo edit /data \
   --host 0.0.0.0 \
   --port "$PORT" \
   --headless \
   --skip-update-check \
+  $ALLOW_ORIGINS \
   --token-password-file /tmp/marimo-token
