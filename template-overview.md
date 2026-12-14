@@ -1,6 +1,6 @@
 # Deploy and Host
 
-[![Deploy on Railway](https://railway.app/button.svg)](https://railway.com/deploy/marimo?utm_campaign=marimo)
+[![Deploy on Railway](https://railway.app/button.svg)](https://railway.com/deploy/marimo-1?utm_campaign=marimo)
 
 ![marimo notebook UI](https://raw.githubusercontent.com/INAPP-Mobile/marimo/main/assets/marimo-screenshot.png)
 
@@ -48,7 +48,7 @@ Open your Railway domain, enter the generated `ADMIN_PASSWORD`, and start editin
 | Variable | Value | Notes |
 | --- | --- | --- |
 | `ADMIN_PASSWORD` | `${{secret(16)}}` | Token password for the notebook server. Generated once — keep it safe; anyone with it can run Python code on this service. |
-| `MARIMO_SKIP_UPDATE_CHECK` | `1` | Baked in; disables the update check. |
+| `MARIMO_SERVER_SKIP_UPDATE_CHECK` | `1` | Baked in; disables the update check. |
 | `TZ` | `UTC` | Baked in; override if you want local timestamps in notebooks. |
 
 Baked internals: workspace `/data`, `HOME=/data` so marimo config persists, token passed via `--token-password-file`, update checks off, tutorials symlinked from the image. Extra packages: install them from a notebook cell (`!pip install ...`) — they land in the container, not the volume, so re-install after a redeploy or bake them into a fork of this repo.
