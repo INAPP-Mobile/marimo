@@ -1,0 +1,1 @@
+{"ADMIN_PASSWORD":{"defaultValue":"${{secret(16)}}","description":"Token password for the marimo notebook server. Generated once; keep it safe — anyone with it can run Python code on this service.","isOptional":false}}
