@@ -42,7 +42,6 @@ USER root
 
 ENV TZ=UTC \
     HOME=/data \
-    MARIMO_SKIP_UPDATE_CHECK=1 \
     MARIMO_SERVER_SKIP_UPDATE_CHECK=1
 
 COPY entrypoint.sh /railway-entrypoint.sh

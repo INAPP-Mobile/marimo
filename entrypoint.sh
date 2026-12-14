@@ -12,7 +12,7 @@ PORT="${PORT:-8080}"
 mkdir -p /data
 
 # Seed a welcome notebook on a fresh volume only.
-if [ ! -e /data/welcome.py ] && [ -z "$(ls -A /data 2>/dev/null | grep -v '^\.' || true)" ]; then
+if [ ! -e /data/welcome.py ] && [ -z "$(ls /data/*.py 2>/dev/null || true)" ]; then
   cp /railway-welcome.py /data/welcome.py
   echo "marimo: seeded welcome.py on fresh volume"
 fi
